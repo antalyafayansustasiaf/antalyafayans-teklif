@@ -141,6 +141,25 @@ textarea {
   font-weight:bold;
 }
 
+.add-inline {
+  background:var(--light);
+  color:var(--dark);
+  border:1px dashed var(--gold);
+  border-radius:7px;
+  padding:9px 12px;
+  font-size:13px;
+  font-weight:bold;
+  margin:-2px 0 12px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+
+.add-inline:active {
+  background:#EFE1C5;
+}
+
 .add {
   background:var(--light);
   color:var(--dark);
@@ -300,13 +319,19 @@ textarea {
 
     <div id="materials">
 
-      <div class="material">
-        <input class="name" value="Seramik">
-        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
-        <input class="size" value="60x60" placeholder="Ölçü / Ebat">
-        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
-        <input class="row-total" readonly value="0.00">
-        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      <div id="ceramic-group">
+        <div class="material">
+          <input class="name" value="Seramik">
+          <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+          <input class="size" value="60x60" placeholder="Ölçü / Ebat">
+          <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+          <input class="row-total" readonly value="0.00">
+          <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+        </div>
+
+        <button class="add-inline" type="button" onclick="addCeramicSize()">
+          + Seramik Ölçüsü Ekle (30x60 / 60x120)
+        </button>
       </div>
 
       <div class="material">
@@ -403,6 +428,26 @@ function recalcAll() {
 
   document.getElementById("grandTotal").textContent = `${grand.toFixed(2)} ${currency}`;
   return grand;
+}
+
+function addCeramicSize() {
+  const group = document.getElementById("ceramic-group");
+  const addBtn = group.querySelector(".add-inline");
+
+  const row = document.createElement("div");
+  row.className = "material";
+
+  row.innerHTML = `
+    <input class="name" value="Seramik">
+    <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+    <input class="size" placeholder="Örn: 30x60 / 60x120">
+    <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+    <input class="row-total" readonly value="0.00">
+    <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+  `;
+
+  group.insertBefore(row, addBtn);
+  recalcAll();
 }
 
 function addMaterial() {
