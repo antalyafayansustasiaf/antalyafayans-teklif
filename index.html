@@ -1,458 +1,629 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antalya Fayans Ustası - عرض سعر ومواد PDF</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
-        }
-        body {
-            background-color: #f4f6f8;
-            margin: 0;
-            padding: 20px;
-            color: #222;
-        }
-        /* لوحة الأدمن / التحكم */
-        .admin-panel {
-            background: #0f172a;
-            color: #fff;
-            padding: 15px 20px;
-            border-radius: 10px;
-            max-width: 850px;
-            margin: 0 auto 20px auto;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-        }
-        .admin-panel h3 {
-            margin: 0;
-            font-size: 15px;
-        }
-        .btn-group {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-        button {
-            border: none;
-            padding: 9px 14px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: bold;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-        .btn-print { background-color: #10b981; color: white; }
-        .btn-print:hover { background-color: #059669; }
-        .btn-add { background-color: #3b82f6; color: white; }
-        .btn-add:hover { background-color: #2563eb; }
-        .btn-save { background-color: #f59e0b; color: #111827; }
-        .btn-save:hover { background-color: #d97706; }
-        .btn-wa { background-color: #22c55e; color: white; }
-        .btn-wa:hover { background-color: #16a34a; }
-        .btn-clear { background-color: #ef4444; color: white; }
-        .btn-clear:hover { background-color: #dc2626; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#B58A35">
 
-        /* ورقة الـ A4 */
-        .page {
-            background: #ffffff;
-            width: 100%;
-            max-width: 850px;
-            margin: 0 auto;
-            padding: 35px 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
-        }
+<title>Antalya Fayans Ustası | Teklif Sistemi</title>
 
-        /* رأس الصفحة */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            border-bottom: 3px solid #0f172a;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-            gap: 15px;
-        }
-        .brand-info input.brand-name {
-            font-size: 24px;
-            font-weight: bold;
-            color: #0f172a;
-            border: 1px dashed #cbd5e1;
-            padding: 4px 8px;
-            width: 320px;
-            max-width: 100%;
-            border-radius: 4px;
-            direction: ltr;
-            text-align: left;
-        }
-        .meta-info {
-            text-align: left;
-            font-size: 14px;
-            line-height: 1.9;
-        }
-        .meta-info input, .meta-info select {
-            border: 1px dashed #cbd5e1;
-            padding: 3px 6px;
-            border-radius: 4px;
-            font-size: 14px;
-            width: 150px;
-        }
+<style>
+:root {
+  --gold:#B58A35;
+  --dark:#79591F;
+  --light:#F8F1E3;
+  --border:#E5D9BE;
+  --white:#FFFFFF;
+}
 
-        h2.section-title {
-            font-size: 17px;
-            background: #f1f5f9;
-            padding: 8px 12px;
-            border-right: 4px solid #0f172a;
-            margin: 20px 0 10px 0;
-        }
+* {
+  box-sizing:border-box;
+}
 
-        /* الجداول */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 15px;
-        }
-        th, td {
-            border: 1px solid #cbd5e1;
-            padding: 9px 10px;
-            text-align: center;
-            font-size: 14px;
-        }
-        th {
-            background-color: #0f172a;
-            color: #ffffff;
-            font-weight: 600;
-        }
-        td input, td select {
-            width: 100%;
-            border: 1px solid transparent;
-            text-align: center;
-            font-size: 14px;
-            padding: 4px;
-            background: transparent;
-        }
-        td input:focus {
-            outline: none;
-            border: 1px solid #3b82f6;
-            background: #f8fafc;
-            border-radius: 4px;
-        }
-        .row-name {
-            text-align: right;
-            font-weight: 600;
-        }
-        .total-box {
-            text-align: left;
-            font-size: 18px;
-            font-weight: bold;
-            margin-top: 10px;
-            padding: 10px 15px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-        }
-        .total-box span { color: #059669; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#F5F3EF;
+  color:#303030;
+}
 
-        /* جدول اجقلمه (Açıklama) */
-        textarea.notes-box {
-            width: 100%;
-            min-height: 95px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 10px;
-            font-size: 14px;
-            resize: vertical;
-            line-height: 1.6;
-        }
+header {
+  background:var(--gold);
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
 
-        /* التذييل */
-        .footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-top: 2px solid #cbd5e1;
-            margin-top: 30px;
-            padding-top: 15px;
-            font-size: 14px;
-            font-weight: bold;
-            color: #334155;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .footer input {
-            border: 1px dashed #cbd5e1;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 14px;
-            font-weight: bold;
-            width: 220px;
-            color: #0f172a;
-        }
-        .footer .website-side {
-            direction: ltr;
-            text-align: left;
-        }
-        .del-btn {
-            background: #fee2e2;
-            color: #dc2626;
-            padding: 3px 8px;
-            font-size: 12px;
-            border-radius: 4px;
-        }
+header h1 {
+  font-size:24px;
+  margin:0 0 8px;
+  letter-spacing:1px;
+}
 
-        /* تنسيق الطباعة وتصدير PDF */
-        @media print {
-            body { background: #fff; padding: 0; }
-            .admin-panel, .no-print, .del-btn { display: none !important; }
-            .page { box-shadow: none; padding: 15px; max-width: 100%; }
-            input, textarea, select {
-                border: none !important;
-                background: transparent !important;
-                resize: none;
-                appearance: none;
-                -webkit-appearance: none;
-            }
-            th {
-                background-color: #0f172a !important;
-                color: #fff !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-            h2.section-title {
-                background-color: #f1f5f9 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-        }
-    </style>
+header p {
+  margin:0;
+  font-size:13px;
+}
+
+.container {
+  max-width:980px;
+  margin:22px auto;
+  padding:12px;
+}
+
+.panel {
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  margin-bottom:16px;
+  border:1px solid #eee6d8;
+  box-shadow:0 3px 12px #00000008;
+}
+
+h2 {
+  font-size:18px;
+  color:var(--dark);
+  margin:0 0 17px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--border);
+}
+
+label {
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin:12px 0 6px;
+}
+
+input,textarea,select {
+  width:100%;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:7px;
+  font-size:14px;
+  outline:none;
+  background:white;
+  color:#303030;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:var(--gold);
+}
+
+textarea {
+  min-height:120px;
+  resize:vertical;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.material-head {
+  display:grid;
+  grid-template-columns:1.5fr 0.9fr 1fr 0.9fr 0.9fr 38px;
+  gap:7px;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--dark);
+  margin-bottom:6px;
+  padding:0 2px;
+}
+
+.material {
+  display:grid;
+  grid-template-columns:1.5fr 0.9fr 1fr 0.9fr 0.9fr 38px;
+  gap:7px;
+  margin-bottom:10px;
+  align-items:center;
+}
+
+.material input {
+  min-width:0;
+  padding:11px 7px;
+}
+
+.row-total {
+  background:#FAF6EE;
+  font-weight:bold;
+  color:var(--dark);
+}
+
+.delete {
+  border:0;
+  background:#FBEAEA;
+  color:#B52D2D;
+  padding:10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.add {
+  background:var(--light);
+  color:var(--dark);
+  border:1px solid var(--border);
+  border-radius:7px;
+  padding:13px;
+  width:100%;
+  font-weight:bold;
+  margin-top:8px;
+  cursor:pointer;
+}
+
+.add:active {
+  background:#EFE1C5;
+}
+
+.total-bar {
+  margin-top:14px;
+  padding:14px 16px;
+  background:var(--light);
+  border:1px solid var(--border);
+  border-radius:8px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:16px;
+  font-weight:bold;
+  color:var(--dark);
+}
+
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.primary {
+  background:var(--gold);
+  color:white;
+  border:0;
+  padding:14px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.secondary {
+  background:var(--light);
+  color:var(--dark);
+  border:1px solid var(--border);
+  padding:14px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.preview {
+  background:white;
+  padding:12px;
+  border-radius:10px;
+  margin-top:15px;
+  border:1px solid var(--border);
+}
+
+.preview iframe {
+  width:100%;
+  height:620px;
+  border:1px solid var(--border);
+}
+
+.hidden {
+  display:none!important;
+}
+
+@media(max-width:700px) {
+  .material-head {
+    display:none;
+  }
+
+  .material {
+    grid-template-columns:1fr 1fr;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+  }
+
+  .material .name {
+    grid-column:span 2;
+  }
+
+  .material .delete {
+    grid-column:span 2;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .actions {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ANTALYA FAYANS USTASI</h1>
+  <p>Malzeme ve Fiyat Teklif Sistemi (Admin)</p>
+</header>
+
+<main class="container" id="admin">
+
+  <section class="panel">
+    <h2>Teklif Bilgileri</h2>
+
+    <div class="grid">
+      <div>
+        <label>Müşteri Adı</label>
+        <input id="customer" placeholder="Müşteri adı">
+      </div>
+
+      <div>
+        <label>Teklif Tarihi</label>
+        <input type="date" id="date">
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label>İşin Yapılacağı Yer</label>
+        <input id="location" placeholder="Örn: Kepez / Antalya">
+      </div>
+
+      <div>
+        <label>Para Birimi</label>
+        <select id="currency" onchange="recalcAll()">
+          <option value="TL" selected>TL (₺)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Gerekli Malzemeler</h2>
+
+    <div class="material-head">
+      <div>Malzeme</div>
+      <div>Miktar (m² / Adet)</div>
+      <div>Ölçü / Ebat</div>
+      <div>Birim Fiyat</div>
+      <div>Toplam</div>
+      <div></div>
+    </div>
+
+    <div id="materials">
+
+      <div class="material">
+        <input class="name" value="Seramik">
+        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+        <input class="size" value="60x60" placeholder="Ölçü / Ebat">
+        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+        <input class="row-total" readonly value="0.00">
+        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      </div>
+
+      <div class="material">
+        <input class="name" value="Yapıştırıcı">
+        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+        <input class="size" placeholder="Ölçü / Ebat">
+        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+        <input class="row-total" readonly value="0.00">
+        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      </div>
+
+      <div class="material">
+        <input class="name" value="Takoz">
+        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+        <input class="size" placeholder="Ölçü / Ebat">
+        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+        <input class="row-total" readonly value="0.00">
+        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      </div>
+
+      <div class="material">
+        <input class="name" value="Artı - Klips">
+        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+        <input class="size" placeholder="Ölçü / Ebat">
+        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+        <input class="row-total" readonly value="0.00">
+        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      </div>
+
+      <div class="material">
+        <input class="name" value="Derz">
+        <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+        <input class="size" placeholder="Ölçü / Ebat">
+        <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+        <input class="row-total" readonly value="0.00">
+        <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+      </div>
+
+    </div>
+
+    <button class="add" type="button" onclick="addMaterial()">
+      + Yeni Malzeme Ekle
+    </button>
+
+    <div class="total-bar">
+      <span>Genel Toplam:</span>
+      <span id="grandTotal">0.00 TL</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Açıklamalar</h2>
+    <textarea id="notes"
+      placeholder="İşle ilgili açıklama ve notlarınızı yazın..."></textarea>
+  </section>
+
+  <section class="panel">
+    <h2>PDF İşlemleri</h2>
+
+    <div class="actions">
+      <button class="primary" type="button" onclick="createPDF()">
+        PDF Oluştur / Yazdır
+      </button>
+
+      <button class="secondary" type="button" onclick="previewPDF()">
+        PDF Önizleme
+      </button>
+    </div>
+
+    <div class="preview hidden" id="preview">
+      <iframe id="previewFrame" title="PDF Önizleme"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function parseNum(val) {
+  const n = parseFloat(String(val || "").replace(",", "."));
+  return Number.isFinite(n) ? n : 0;
+}
+
+function recalcAll() {
+  const currency = document.getElementById("currency").value;
+  let grand = 0;
+
+  document.querySelectorAll(".material").forEach(row => {
+    const qty = parseNum(row.querySelector(".quantity").value);
+    const price = parseNum(row.querySelector(".price").value);
+    const total = qty * price;
+    row.querySelector(".row-total").value = total.toFixed(2);
+    grand += total;
+  });
+
+  document.getElementById("grandTotal").textContent = `${grand.toFixed(2)} ${currency}`;
+  return grand;
+}
+
+function addMaterial() {
+  const row = document.createElement("div");
+  row.className = "material";
+
+  row.innerHTML = `
+    <input class="name" placeholder="Malzeme adı">
+    <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+    <input class="size" placeholder="Ölçü / Ebat">
+    <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
+    <input class="row-total" readonly value="0.00">
+    <button class="delete" type="button" onclick="removeMaterial(this)">X</button>
+  `;
+
+  document.getElementById("materials").appendChild(row);
+}
+
+function removeMaterial(button) {
+  button.parentElement.remove();
+  recalcAll();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[char];
+  });
+}
+
+function getDocument() {
+  const currency = escapeHTML(document.getElementById("currency").value);
+  const grandTotal = recalcAll().toFixed(2);
+
+  const rows = document.querySelectorAll(".material");
+  let materialRows = "";
+
+  rows.forEach(row => {
+    const name = row.querySelector(".name").value;
+    const quantity = row.querySelector(".quantity").value;
+    const size = row.querySelector(".size").value;
+    const price = row.querySelector(".price").value;
+    const total = row.querySelector(".row-total").value;
+
+    if (!name.trim() && !quantity && !size && !price) return;
+
+    materialRows += `
+      <tr>
+        <td>${escapeHTML(name)}</td>
+        <td>${escapeHTML(quantity)}</td>
+        <td>${escapeHTML(size)}</td>
+        <td>${escapeHTML(price)} ${currency}</td>
+        <td>${escapeHTML(total)} ${currency}</td>
+      </tr>
+    `;
+  });
+
+  const date = document.getElementById("date").value;
+  const formattedDate = date ? date.split("-").reverse().join(".") : "";
+  const customer = escapeHTML(document.getElementById("customer").value);
+  const location = escapeHTML(document.getElementById("location").value);
+  const notes = escapeHTML(document.getElementById("notes").value);
+
+  return `<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size:A4; margin:14mm; }
+* { box-sizing:border-box; }
+body { font-family:Arial,sans-serif; color:#303030; }
+
+.header {
+  background:#B58A35;
+  color:white;
+  text-align:center;
+  padding:22px 12px;
+  border-radius:6px;
+}
+.header h1 { font-size:24px; margin:0 0 6px; letter-spacing:1px; }
+.header p { font-size:12px; margin:4px; }
+
+h2 { text-align:center; color:#79591F; font-size:19px; margin:22px 0; }
+
+.info {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:12px;
+  margin:12px 0 18px;
+}
+.info div {
+  width:50%;
+  border-bottom:1px solid #E5D9BE;
+  padding:8px 0;
+}
+
+h3 { color:#79591F; font-size:15px; margin:22px 0 10px; }
+
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th { background:#B58A35; color:white; padding:11px 6px; }
+td { border:1px solid #E5D9BE; padding:10px 7px; text-align:center; }
+td:first-child { text-align:left; font-weight:bold; }
+
+.grand-row td {
+  background:#F8F1E3;
+  color:#79591F;
+  font-weight:bold;
+  font-size:13px;
+}
+
+.notes {
+  border:1px solid #E5D9BE;
+  min-height:105px;
+  padding:12px;
+  white-space:pre-wrap;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.footer {
+  margin-top:30px;
+  padding-top:14px;
+  border-top:2px solid #B58A35;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:12px;
+  font-weight:bold;
+  color:#79591F;
+}
+</style>
 </head>
 <body>
 
-    <!-- شريط الأدمن -->
-    <div class="admin-panel no-print">
-        <h3>لوحة الأدمن - Antalya Fayans Ustası</h3>
-        <div class="btn-group">
-            <button class="btn-add" onclick="addRow('ceramic')">+ إضافة سيراميك</button>
-            <button class="btn-add" onclick="addRow('material')">+ إضافة مادة</button>
-            <button class="btn-save" onclick="saveSettings()">حفظ الإعدادات</button>
-            <button class="btn-wa" onclick="sendWhatsApp()">إرسال واتساب</button>
-            <button class="btn-clear" onclick="clearAll()">تصفير الكميات</button>
-            <button class="btn-print" onclick="window.print()">تصدير / طباعة PDF</button>
-        </div>
-    </div>
+<div class="header">
+  <h1>ANTALYA FAYANS USTASI</h1>
+  <p>FAYANS VE SERAMİK UYGULAMA</p>
+  <p>antalyafayansustasi.com</p>
+</div>
 
-    <!-- ورقة الـ PDF -->
-    <div class="page">
-        <div class="header">
-            <div class="brand-info">
-                <input type="text" class="brand-name" id="brandName" value="Antalya Fayans Ustası">
-                <div style="margin-top: 8px; font-size: 14px; color: #475569;">
-                    <strong>العميل / العنوان:</strong>
-                    <input type="text" id="clientName" placeholder="مثال: Kepez / Antalya" style="border: 1px dashed #cbd5e1; padding: 3px 6px; border-radius: 4px; width: 220px;">
-                </div>
-            </div>
-            <div class="meta-info">
-                <div><strong>التاريخ:</strong> <input type="date" id="docDate"></div>
-                <div><strong>العملة:</strong>
-                    <select id="currency" onchange="calculateAll()" style="width: 85px;">
-                        <option value="TL" selected>TL</option>
-                        <option value="$">$</option>
-                        <option value="€">€</option>
-                    </select>
-                </div>
-            </div>
-        </div>
+<h2>MALZEME VE FİYAT TEKLİFİ</h2>
 
-        <h2 class="section-title">المواد المطلوبة والأسعار</h2>
-        <table id="materialsTable">
-            <thead>
-                <tr>
-                    <th style="width: 28%;">المادة</th>
-                    <th style="width: 15%;">المقاس / النوع</th>
-                    <th style="width: 14%;">العدد (m² / قطعة)</th>
-                    <th style="width: 15%;">السعر الإفرادي</th>
-                    <th style="width: 18%;">الإجمالي</th>
-                    <th class="no-print" style="width: 10%;">حذف</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <tr>
-                    <td class="row-name"><input type="text" value="السيراميك" class="row-name"></td>
-                    <td><input type="text" value="60x60"></td>
-                    <td><input type="number" step="0.01" class="qty" value="0" oninput="calculateAll()"></td>
-                    <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                    <td class="row-total">0.00</td>
-                    <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-                </tr>
-                <tr>
-                    <td class="row-name"><input type="text" value="اليابشترجي (Yapıştırıcı)" class="row-name"></td>
-                    <td><input type="text" value="25 kg"></td>
-                    <td><input type="number" step="1" class="qty" value="0" oninput="calculateAll()"></td>
-                    <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                    <td class="row-total">0.00</td>
-                    <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-                </tr>
-                <tr>
-                    <td class="row-name"><input type="text" value="الطاقوس (Takoz)" class="row-name"></td>
-                    <td><input type="text" value="Paket"></td>
-                    <td><input type="number" step="1" class="qty" value="0" oninput="calculateAll()"></td>
-                    <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                    <td class="row-total">0.00</td>
-                    <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-                </tr>
-                <tr>
-                    <td class="row-name"><input type="text" value="آرتي - إكلبس (Artı / Klips)" class="row-name"></td>
-                    <td><input type="text" value="2 mm"></td>
-                    <td><input type="number" step="1" class="qty" value="0" oninput="calculateAll()"></td>
-                    <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                    <td class="row-total">0.00</td>
-                    <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-                </tr>
-                <tr>
-                    <td class="row-name"><input type="text" value="الدرز (Derz)" class="row-name"></td>
-                    <td><input type="text" value="Paket"></td>
-                    <td><input type="number" step="1" class="qty" value="0" oninput="calculateAll()"></td>
-                    <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                    <td class="row-total">0.00</td>
-                    <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-                </tr>
-            </tbody>
-        </table>
+<div class="info">
+  <div><strong>Müşteri:</strong> ${customer}</div>
+  <div><strong>Tarih:</strong> ${formattedDate}</div>
+</div>
 
-        <div class="total-box">
-            المجموع الكلي: <span id="grandTotal">0.00</span> <span id="currencyLabel">TL</span>
-        </div>
+<div class="info">
+  <div><strong>İşin Yapılacağı Yer:</strong> ${location}</div>
+  <div><strong>Para Birimi:</strong> ${currency}</div>
+</div>
 
-        <h2 class="section-title">اجقلمه (Açıklama / ملاحظات)</h2>
-        <textarea class="notes-box" id="notesBox" placeholder="ملاحظات التركيب، تسوية الأرضية، مواعيد العمل، أو شروط الدفع..."></textarea>
+<h3>GEREKLİ MALZEMELER</h3>
 
-        <div class="footer">
-            <div class="phone-side">
-                الهاتف: <input type="text" id="phoneField" value="0531 966 77 32" dir="ltr">
-            </div>
-            <div class="website-side">
-                Website: <input type="text" id="websiteField" value="antalyafayansustasi.com">
-            </div>
-        </div>
-    </div>
+<table>
+<thead>
+<tr>
+  <th>Malzeme</th>
+  <th>Miktar</th>
+  <th>Ölçü / Ebat</th>
+  <th>Birim Fiyat</th>
+  <th>Toplam</th>
+</tr>
+</thead>
+<tbody>
+${materialRows}
+<tr class="grand-row">
+  <td colspan="4" style="text-align:right;">GENEL TOPLAM</td>
+  <td>${grandTotal} ${currency}</td>
+</tr>
+</tbody>
+</table>
 
-    <script>
-        const STORAGE_KEY = 'antalya_fayans_pdf_settings_v1';
+<h3>AÇIKLAMALAR</h3>
+<div class="notes">${notes}</div>
 
-        document.getElementById('docDate').valueAsDate = new Date();
+<div class="footer">
+  <div>Tel: 0531 966 77 32</div>
+  <div>Web: antalyafayansustasi.com</div>
+</div>
 
-        function calculateAll() {
-            const rows = document.querySelectorAll('#tableBody tr');
-            const currency = document.getElementById('currency').value;
-            let grandTotal = 0;
+</body>
+</html>`;
+}
 
-            rows.forEach(row => {
-                const qty = parseFloat(row.querySelector('.qty').value) || 0;
-                const price = parseFloat(row.querySelector('.price').value) || 0;
-                const total = qty * price;
-                row.querySelector('.row-total').textContent = total.toFixed(2);
-                grandTotal += total;
-            });
+function previewPDF() {
+  const html = getDocument();
+  const blob = new Blob([html], { type:"text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  document.getElementById("previewFrame").src = url;
+  document.getElementById("preview").classList.remove("hidden");
+}
 
-            document.getElementById('grandTotal').textContent = grandTotal.toFixed(2);
-            document.getElementById('currencyLabel').textContent = currency;
-        }
+function createPDF() {
+  const html = getDocument();
+  const win = window.open("", "_blank");
 
-        function addRow(type) {
-            const tbody = document.getElementById('tableBody');
-            const tr = document.createElement('tr');
-            const nameVal = type === 'ceramic' ? 'سيراميك إضافي' : 'مادة إضافية';
-            const sizeVal = type === 'ceramic' ? '60x60' : '-';
+  if (!win) {
+    alert("Lütfen yeni pencere açılmasına izin verin.");
+    return;
+  }
 
-            tr.innerHTML = `
-                <td class="row-name"><input type="text" value="${nameVal}" class="row-name"></td>
-                <td><input type="text" value="${sizeVal}"></td>
-                <td><input type="number" step="0.01" class="qty" value="0" oninput="calculateAll()"></td>
-                <td><input type="number" step="0.01" class="price" value="0" oninput="calculateAll()"></td>
-                <td class="row-total">0.00</td>
-                <td class="no-print"><button class="del-btn" onclick="deleteRow(this)">حذف</button></td>
-            `;
-            tbody.appendChild(tr);
-            calculateAll();
-        }
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
 
-        function deleteRow(btn) {
-            btn.closest('tr').remove();
-            calculateAll();
-        }
+  setTimeout(function() {
+    win.focus();
+    win.print();
+  }, 600);
+}
 
-        function clearAll() {
-            if (!confirm('هل تريد تصفير جميع الكميات والأسعار؟')) return;
-            document.querySelectorAll('.qty, .price').forEach(inp => inp.value = 0);
-            document.getElementById('notesBox').value = '';
-            calculateAll();
-        }
+document.getElementById("date").value = new Date().toISOString().slice(0,10);
+recalcAll();
+</script>
 
-        function saveSettings() {
-            const data = {
-                brandName: document.getElementById('brandName').value,
-                phoneField: document.getElementById('phoneField').value,
-                websiteField: document.getElementById('websiteField').value,
-                currency: document.getElementById('currency').value
-            };
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            alert('تم حفظ بيانات Antalya Fayans Ustası في المتصفح.');
-        }
-
-        function loadSettings() {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) return;
-            try {
-                const data = JSON.parse(raw);
-                if (data.brandName) document.getElementById('brandName').value = data.brandName;
-                if (data.phoneField) document.getElementById('phoneField').value = data.phoneField;
-                if (data.websiteField) document.getElementById('websiteField').value = data.websiteField;
-                if (data.currency) document.getElementById('currency').value = data.currency;
-            } catch (e) {}
-        }
-
-        function sendWhatsApp() {
-            const brand = document.getElementById('brandName').value;
-            const client = document.getElementById('clientName').value || '-';
-            const total = document.getElementById('grandTotal').textContent;
-            const currency = document.getElementById('currency').value;
-            const phone = document.getElementById('phoneField').value.replace(/\D/g, '');
-            const site = document.getElementById('websiteField').value;
-            const notes = document.getElementById('notesBox').value;
-
-            let lines = [];
-            document.querySelectorAll('#tableBody tr').forEach(tr => {
-                const inputs = tr.querySelectorAll('input');
-                const name = inputs[0]?.value || '';
-                const size = inputs[1]?.value || '';
-                const qty = inputs[2]?.value || '0';
-                const rowTotal = tr.querySelector('.row-total')?.textContent || '0.00';
-                if (parseFloat(qty) > 0) {
-                    lines.push(`- ${name} (${size}): ${qty} => ${rowTotal} ${currency}`);
-                }
-            });
-
-            const text =
-`${brand}
-العميل/العنوان: ${client}
-${lines.join('\n')}
-المجموع الكلي: ${total} ${currency}
-${notes ? 'Açıklama: ' + notes + '\n' : ''}${site}`;
-
-            const waNumber = phone.startsWith('0') ? '90' + phone.slice(1) : phone;
-            const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
-            window.open(url, '_blank');
-        }
-
-        loadSettings();
-        calculateAll();
-    </script>
 </body>
 </html>
