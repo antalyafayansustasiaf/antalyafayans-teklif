@@ -127,6 +127,42 @@ textarea {
   padding:11px 7px;
 }
 
+.unit-wrap {
+  display:flex;
+  align-items:center;
+  border:1px solid var(--border);
+  border-radius:7px;
+  background:white;
+  overflow:hidden;
+  min-width:0;
+}
+
+.unit-wrap:focus-within {
+  border-color:var(--gold);
+}
+
+.unit-wrap input {
+  border:0 !important;
+  border-radius:0;
+  padding:11px 6px;
+  width:100%;
+  min-width:0;
+}
+
+.unit-tag {
+  padding:0 7px;
+  font-size:12px;
+  font-weight:bold;
+  color:var(--dark);
+  background:var(--light);
+  align-self:stretch;
+  display:flex;
+  align-items:center;
+  border-left:1px solid var(--border);
+  white-space:nowrap;
+  user-select:none;
+}
+
 .row-total {
   background:#FAF6EE;
   font-weight:bold;
@@ -329,9 +365,12 @@ textarea {
     <div id="materials">
 
       <div id="ceramic-group">
-        <div class="material">
+        <div class="material" data-unit="m²">
           <input class="name" value="Seramik">
-          <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+          <div class="unit-wrap">
+            <input class="quantity" type="text" inputmode="decimal" placeholder="60" oninput="recalcAll()">
+            <span class="unit-tag">m²</span>
+          </div>
           <input class="size" value="60x60" placeholder="Ölçü / Ebat">
           <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
           <input class="row-total" readonly value="0.00">
@@ -419,8 +458,20 @@ textarea {
 
 <script>
 function parseNum(val) {
-  const n = parseFloat(String(val || "").replace(",", "."));
+  const cleaned = String(val || "")
+    .replace(/m²|m2/gi, "")
+    .replace(",", ".")
+    .trim();
+  const n = parseFloat(cleaned);
   return Number.isFinite(n) ? n : 0;
+}
+
+function formatQtyText(rawVal, unit) {
+  const cleaned = String(rawVal || "").trim();
+  if (!cleaned) return "";
+  if (!unit) return cleaned;
+  if (/m²|m2/i.test(cleaned)) return cleaned.replace(/m2/gi, "m²");
+  return `${cleaned} m²`;
 }
 
 function recalcAll() {
@@ -445,10 +496,14 @@ function addCeramicSize() {
 
   const row = document.createElement("div");
   row.className = "material";
+  row.dataset.unit = "m²";
 
   row.innerHTML = `
     <input class="name" value="Seramik">
-    <input class="quantity" type="number" step="0.01" placeholder="Miktar" oninput="recalcAll()">
+    <div class="unit-wrap">
+      <input class="quantity" type="text" inputmode="decimal" placeholder="60" oninput="recalcAll()">
+      <span class="unit-tag">m²</span>
+    </div>
     <input class="size" placeholder="Örn: 30x60 / 60x120">
     <input class="price" type="number" step="0.01" placeholder="Fiyat" oninput="recalcAll()">
     <input class="row-total" readonly value="0.00">
@@ -502,12 +557,14 @@ function getDocument() {
 
   rows.forEach(row => {
     const name = row.querySelector(".name").value;
-    const quantity = row.querySelector(".quantity").value;
+    const rawQty = row.querySelector(".quantity").value;
+    const unit = row.dataset.unit || "";
+    const quantity = formatQtyText(rawQty, unit);
     const size = row.querySelector(".size").value;
     const price = row.querySelector(".price").value;
     const total = row.querySelector(".row-total").value;
 
-    if (!name.trim() && !quantity && !size && !price) return;
+    if (!name.trim() && !rawQty && !size && !price) return;
 
     materialRows += `
       <tr>
@@ -530,6 +587,7 @@ function getDocument() {
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
+<title>Teklif - Antalya Fayans Ustası</title>
 <style>
 @page {
   size:A4;
